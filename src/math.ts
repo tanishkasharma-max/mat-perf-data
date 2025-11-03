@@ -1,5 +1,5 @@
-const math = {
-  get_gaussian_kernel(size, sigma, kernel, offset) {
+export const math = {
+  get_gaussian_kernel(size: number, sigma: number, kernel: Float32Array, offset: number): void {
     let sum = 0.0;
     for (let i = 0; i < size; i++) {
       const x = i - (size - 1) / 2;
@@ -12,7 +12,7 @@ const math = {
     }
   },
 
-  qsort(arr, left, right, cmp) {
+  qsort(arr: number[], left: number, right: number, cmp: (a: number, b: number) => boolean): void {
     if (left >= right) return;
     const pivot = arr[Math.floor((left + right) / 2)];
     const index = math.partition(arr, left, right, pivot, cmp);
@@ -20,7 +20,7 @@ const math = {
     math.qsort(arr, index, right, cmp);
   },
 
-  partition(arr, left, right, pivot, cmp) {
+  partition(arr: number[], left: number, right: number, pivot: number, cmp: (a: number, b: number) => boolean): number {
     while (left <= right) {
       while (cmp(arr[left], pivot)) left++;
       while (cmp(pivot, arr[right])) right--;
@@ -33,7 +33,7 @@ const math = {
     return left;
   },
 
-  median(arr, left, right) {
+  median(arr: number[], left: number, right: number): number {
     const sorted = [...arr].sort((a, b) => a - b);
     const mid = Math.floor(sorted.length / 2);
     return sorted.length % 2 === 0
@@ -41,9 +41,7 @@ const math = {
       : sorted[mid];
   },
 
-  add(a, b) {
+  add(a: number, b: number): number {
     return a + b;
   }
 };
-
-module.exports = { math };
